@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "sliderController.h"
+#include "TrommelFont.h"
 
 //==============================================================================
 
@@ -39,7 +40,7 @@ controlSlidersBlock::controlSlidersBlock(DrumSamplerAudioProcessor& p) : audioPr
 {
     auto setupLabel = [&](juce::Label& lbl)
     {
-        lbl.setFont(juce::FontOptions(14.0f));
+        lbl.setFont(trommelFont(18.0f));
         lbl.setJustificationType(juce::Justification::centred);
         lbl.setColour(juce::Label::textColourId, juce::Colours::white);
         addAndMakeVisible(lbl);
