@@ -479,6 +479,7 @@ void DrumSamplerAudioProcessor::resetPadParametersToDefault(int padIndex)
     setDefault("HIGHPASS",     20.0f);
     setDefault("VEL_TO_LOWPASS",0.0f);
     setDefault("VEL_TO_ATTACK",0.0f);
+    setDefault("VEL_TO_VOLUME",1.0f);
     setDefault("EQ_LOW",       0.0f);
     setDefault("EQ_MID",       0.0f);
     setDefault("EQ_HIGH",      0.0f);
@@ -747,6 +748,14 @@ juce::AudioProcessorValueTreeState::ParameterLayout DrumSamplerAudioProcessor::c
         ));
     }
 
+    for (int i = 0; i < NUM_PADS; ++i)
+    {
+        auto suffix = (i == 0) ? juce::String("") : juce::String(i + 1);
+        parameters.push_back(std::make_unique<juce::AudioParameterFloat>(
+            juce::ParameterID("VEL_TO_VOLUME" + suffix, 1), "Vel>Vol",
+            juce::NormalisableRange<float>(0.0f, 1.0f, 0.01f), 1.0f));
+    }
+
     return { parameters.begin(), parameters.end() };
 }
 
@@ -880,6 +889,11 @@ void DrumSamplerAudioProcessor::updateADSR(int padIndex)
                 if (auto* v = mAPVSTATE.getRawParameterValue("VEL_TO_ATTACK" + suffix))
                     velToAtk = v->load();
                 sound->setVelToAttack(velToAtk);
+
+                float velToVol = 1.0f;
+                if (auto* v = mAPVSTATE.getRawParameterValue("VEL_TO_VOLUME" + suffix))
+                    velToVol = v->load();
+                sound->setVelToVolume(velToVol);
 
                 float eqLow = 0.0f;
                 if (auto* v = mAPVSTATE.getRawParameterValue("EQ_LOW" + suffix))

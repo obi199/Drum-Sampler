@@ -28,13 +28,7 @@ private:
     {
         void drawTextEditorOutline(juce::Graphics&, int, int, juce::TextEditor&) override {}
 
-        juce::Label* createSliderTextBox(juce::Slider& slider) override
-        {
-            auto* label = juce::LookAndFeel_V4::createSliderTextBox(slider);
-            label->setColour(juce::Label::outlineColourId, juce::Colours::transparentBlack);
-            label->setColour(juce::Label::outlineWhenEditingColourId, juce::Colours::transparentBlack);
-            return label;
-        }
+        juce::Label* createSliderTextBox(juce::Slider& slider) override;
 
         void drawRotarySlider(juce::Graphics& g, int x, int y, int width, int height, float sliderPos,
             const float rotaryStartAngle, const float rotaryEndAngle, juce::Slider& slider) override
@@ -150,6 +144,7 @@ private:
     sliderController HighpassSlider{ "Highpass" };
     sliderController VelToLowpassSlider{ "Vel>LP" };
     sliderController VelToAttackSlider{ "Vel>Atk" };
+    sliderController VelToVolumeSlider{ "Vel>Vol" };
     sliderController DistortionSlider{ "Dist" };
     sliderController BitsSlider{ "Bits" };
     sliderController CrushFreqSlider{ "Freq" };
@@ -165,6 +160,7 @@ private:
     std::unique_ptr<SliderAttachment> mHighpassAttachment;
     std::unique_ptr<SliderAttachment> mVelToLowpassAttachment;
     std::unique_ptr<SliderAttachment> mVelToAttackAttachment;
+    std::unique_ptr<SliderAttachment> mVelToVolumeAttachment;
     std::unique_ptr<SliderAttachment> mDistortionAttachment;
     std::unique_ptr<SliderAttachment> mBitsAttachment;
     std::unique_ptr<SliderAttachment> mCrushFreqAttachment;
@@ -180,6 +176,7 @@ private:
     juce::Label labelHighpass{ {}, "Highpass" };
     juce::Label labelVelToLP{ {}, "Vel>LP" };
     juce::Label labelVelToAtk{ {}, "Vel>Atk" };
+    juce::Label labelVelToVol{ {}, "Vel>Vol" };
     juce::Label labelDistortion{ {}, "Dist" };
     juce::Label labelBits{ {}, "Bits" };
     juce::Label labelCrushFreq{ {}, "Freq" };

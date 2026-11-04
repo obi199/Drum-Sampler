@@ -38,6 +38,9 @@ public:
     void setVelToAttack(float amount) { velToAttack = juce::jlimit(0.0f, 1.0f, amount); }
     float getVelToAttack() const { return velToAttack; }
 
+    void setVelToVolume(float amount) { velToVolume = juce::jlimit(0.0f, 1.0f, amount); }
+    float getVelToVolume() const { return velToVolume; }
+
     void setDetuneSemitones(float st) { detuneSemitones = juce::jlimit(-24.0f, 24.0f, st); }
     float getDetuneSemitones() const { return detuneSemitones; }
 
@@ -91,6 +94,7 @@ private:
     float endOffset = 1.0f;
     float fadeStartOffset = 1.0f;  // position (0-1) where fade-out begins; 1.0 = no fade
     float velToAttack = 0.0f;
+    float velToVolume = 1.0f;
     float detuneSemitones = 0.0f;
     float lowpassCutoff = 20000.0f;
     float velToLowpass = 0.0f;
@@ -125,9 +129,6 @@ public:
         currentSamplePos = 0.0;
         fadeTriggered = false;
         noteVelocity = velocity;
-        // Apply a velocity curve: velocity^0.75 gives a more sensitive, slightly quieter response
-        // for soft hits compared to the previous square root curve (0.5)
-        velocityGain = std::pow(velocity, 0.75f);
 
         if (auto* sound = dynamic_cast<CustomSamplerSound*>(s))
         {
@@ -316,6 +317,7 @@ public:
             float invTanhGain = 1.0f / std::tanh(dGain);
             float padGain = playingSound->getGainLinear();
             float padVolume = playingSound->getVolumeLinear();
+            float velocityGain = 1.0f - playingSound->getVelToVolume() * (1.0f - noteVelocity * noteVelocity);
             int busOffset = playingSound->getOutputBusIndex() * 2;
 
             // Pre-calculate vintage bitcrusher & downsampler parameters
@@ -500,7 +502,6 @@ private:
     float lastReverbDecay = 0.5f;
     int lastBusOffset = 0;
     double pitchRatio = 1.0;
-    float velocityGain = 1.0f;
     float noteVelocity = 1.0f;
     float compEnv = 0.0f;
     float downsampleHold[2] = { 0.0f, 0.0f };

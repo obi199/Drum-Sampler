@@ -8,6 +8,7 @@
 
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include <BinaryData.h>
 
 
 //==============================================================================
@@ -109,13 +110,19 @@ DrumSamplerAudioProcessorEditor::~DrumSamplerAudioProcessorEditor()
 void DrumSamplerAudioProcessorEditor::paint (juce::Graphics& g)
 {
     g.fillAll(juce::Colours::black);
+
+    g.setColour(juce::Colours::lightgrey);
+    g.setFont(trommelFont(24.0f).withHorizontalScale(1.25f));
+    const auto logoX = loadKitButton.getRight() + 10;
+    g.drawText("TROMMEL", logoX, loadKitButton.getY(), getWidth() - 10 - logoX, loadKitButton.getHeight(),
+               juce::Justification::centredRight, false);
 }
 
 void DrumSamplerAudioProcessorEditor::resized()
 {
     // Layout: 4x4 grid of pads on the left half; controls + waveform on right
     int leftMargin = 10;
-    int topMargin = 10;
+    int topMargin = 14;
     int cols = 4;
     int padGap = 6;
 
@@ -141,7 +148,7 @@ void DrumSamplerAudioProcessorEditor::resized()
 
     // Save / Load buttons at the very top of the right panel
     const int btnH = 24;
-    const int btnW = (rightWidth - 10) / 2;
+    const int btnW = (rightWidth - 250 - 10) / 2;
     saveKitButton.setBounds(rightX,             5, btnW, btnH);
     loadKitButton.setBounds(rightX + btnW + 10, 5, btnW, btnH);
 
@@ -186,6 +193,7 @@ void DrumSamplerAudioProcessorEditor::switchTopad(int padIndex)
     // Update the slider attachment to the new pad's parameters
     CBlock.changeSliderParameter("GAIN" + suffix, "Gain");
     CBlock.changeSliderParameter("VEL_TO_ATTACK" + suffix, "VelToAttack");
+    CBlock.changeSliderParameter("VEL_TO_VOLUME" + suffix, "VelToVolume");
     CBlock.changeSliderParameter("DETUNE" + suffix, "Detune");
     CBlock.changeSliderParameter("EQ_LOW" + suffix, "EqLow");
     CBlock.changeSliderParameter("EQ_MID" + suffix, "EqMid");

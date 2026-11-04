@@ -13,10 +13,19 @@
 
 //==============================================================================
 
+juce::Label* sliderController::NoBoxLookAndFeel::createSliderTextBox(juce::Slider& slider)
+{
+    auto* label = juce::LookAndFeel_V4::createSliderTextBox(slider);
+    label->setFont(juce::FontOptions(14.0f));
+    label->setColour(juce::Label::outlineColourId, juce::Colours::transparentBlack);
+    label->setColour(juce::Label::outlineWhenEditingColourId, juce::Colours::transparentBlack);
+    return label;
+}
+
 
 sliderController::sliderController(juce::String /*name*/) {
     setLookAndFeel(&noBoxLAF);
-    setTextBoxStyle(TextBoxBelow, true, 75, 16);
+    setTextBoxStyle(TextBoxBelow, true, 75, 23);
 }
 
 sliderController::~sliderController()
@@ -30,7 +39,7 @@ controlSlidersBlock::controlSlidersBlock(DrumSamplerAudioProcessor& p) : audioPr
 {
     auto setupLabel = [&](juce::Label& lbl)
     {
-        lbl.setFont(juce::FontOptions(15.0f));
+        lbl.setFont(juce::FontOptions(14.0f));
         lbl.setJustificationType(juce::Justification::centred);
         lbl.setColour(juce::Label::textColourId, juce::Colours::white);
         addAndMakeVisible(lbl);
@@ -45,9 +54,12 @@ controlSlidersBlock::controlSlidersBlock(DrumSamplerAudioProcessor& p) : audioPr
     setupLabel(labelHighpass);
     setupLabel(labelVelToLP);
     setupLabel(labelVelToAtk);
+    setupLabel(labelVelToVol);
     setupLabel(labelDistortion);
     setupLabel(labelBits);
     setupLabel(labelCrushFreq);
+    labelBits.setVisible(false);
+    labelCrushFreq.setVisible(false);
     setupLabel(labelCompression);
     setupLabel(labelVolume);
 
@@ -94,16 +106,20 @@ controlSlidersBlock::controlSlidersBlock(DrumSamplerAudioProcessor& p) : audioPr
     VelToAttackSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
     mVelToAttackAttachment = std::make_unique<SliderAttachment>(audioProcessor.getAPVTS(), "VEL_TO_ATTACK", VelToAttackSlider);
 
+    addAndMakeVisible(&VelToVolumeSlider);
+    VelToVolumeSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
+    changeSliderParameter("VEL_TO_VOLUME", "VelToVolume");
+
     addAndMakeVisible(&DistortionSlider);
     DistortionSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
     mDistortionAttachment = std::make_unique<SliderAttachment>(audioProcessor.getAPVTS(), "DISTORTION", DistortionSlider);
 
-    addAndMakeVisible(&BitsSlider);
+    addChildComponent(&BitsSlider);
     BitsSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
     mBitsAttachment = std::make_unique<SliderAttachment>(audioProcessor.getAPVTS(), "BIT_DEPTH", BitsSlider);
     BitsSlider.setTextValueSuffix(" bit");
 
-    addAndMakeVisible(&CrushFreqSlider);
+    addChildComponent(&CrushFreqSlider);
     CrushFreqSlider.setSliderStyle(juce::Slider::SliderStyle::Rotary);
     mCrushFreqAttachment = std::make_unique<SliderAttachment>(audioProcessor.getAPVTS(), "CRUSH_FREQ", CrushFreqSlider);
     CrushFreqSlider.setTextValueSuffix(" Hz");
@@ -131,7 +147,7 @@ void controlSlidersBlock::resized() {
     const auto gap1 = (getWidth() - (sWidth * 7)) / 8;
     auto placeSlider = [&](sliderController& s, juce::Label& lbl, int x, int y)
     {
-        lbl.setBounds(x, y, sWidth, labelH);
+        lbl.setBounds(x, y - 7, sWidth, labelH + 7);
         s.setBounds(x, y + labelH, sWidth, sHeight);
     };
 
@@ -143,15 +159,14 @@ void controlSlidersBlock::resized() {
     placeSlider(CompressionSlider, labelCompression, gap1 * 6 + sWidth*5, row1Y);
     placeSlider(DistortionSlider,  labelDistortion,  gap1 * 7 + sWidth*6, row1Y);
 
-    // Row 2: 7 knobs — Lowpass, Highpass, Vel>LP, Vel>Atk, Bits, Crush (Freq), Vol
-    const auto gap2 = (getWidth() - (sWidth * 7)) / 8;
+    // Row 2: 6 knobs — Lowpass, Highpass, Vel>LP, Vel>Atk, Vel>Vol, Vol
+    const auto gap2 = (getWidth() - (sWidth * 6)) / 7;
     placeSlider(LowpassSlider,      labelLowpass,      gap2,                row2Y);
     placeSlider(HighpassSlider,     labelHighpass,     gap2 * 2 + sWidth,   row2Y);
     placeSlider(VelToLowpassSlider, labelVelToLP,      gap2 * 3 + sWidth*2, row2Y);
     placeSlider(VelToAttackSlider,  labelVelToAtk,     gap2 * 4 + sWidth*3, row2Y);
-    placeSlider(BitsSlider,         labelBits,         gap2 * 5 + sWidth*4, row2Y);
-    placeSlider(CrushFreqSlider,    labelCrushFreq,    gap2 * 6 + sWidth*5, row2Y);
-    placeSlider(VolumeSlider,       labelVolume,       gap2 * 7 + sWidth*6, row2Y);
+    placeSlider(VelToVolumeSlider,  labelVelToVol,     gap2 * 5 + sWidth*4, row2Y);
+    placeSlider(VolumeSlider,       labelVolume,       gap2 * 6 + sWidth*5, row2Y);
 }
 
 void controlSlidersBlock::paint(juce::Graphics& /*g*/)
@@ -194,6 +209,13 @@ void controlSlidersBlock::changeSliderParameter(const juce::String& parameterID,
     if (sliderName == "VelToAttack") {
         mVelToAttackAttachment.reset();
         mVelToAttackAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.getAPVTS(), parameterID, VelToAttackSlider);
+    }
+    if (sliderName == "VelToVolume") {
+        mVelToVolumeAttachment.reset();
+        const auto hasParameter = audioProcessor.getAPVTS().getParameter(parameterID) != nullptr;
+        VelToVolumeSlider.setEnabled(hasParameter);
+        if (hasParameter)
+            mVelToVolumeAttachment = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment>(audioProcessor.getAPVTS(), parameterID, VelToVolumeSlider);
     }
     if (sliderName == "Distortion") {
         mDistortionAttachment.reset();

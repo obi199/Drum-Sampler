@@ -13,6 +13,7 @@
 #include "waveFormEditor.h"
 #include "DragAndDropButton.h"
 #include "sliderController.h"
+#include "TrommelFont.h"
 
 //==============================================================================
 /**Drum Sampler Plugin
