@@ -109,7 +109,7 @@ private:
     float reverbDecay = 0.5f;
     float compression = 0.0f;
     float gainLinear = 1.0f;
-    float volumeLinear = 0.501187f; // -6.0 dB default
+    float volumeLinear = 0.251189f; // -12.0 dB default
     int outputBusIndex = 0;
     double sourceSampleRate = 44100.0;
     juce::ADSR::Parameters adsrParams;

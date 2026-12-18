@@ -304,11 +304,11 @@ void mouseUp();                // Right-click menu
 build/
 ├── Juce_Drum_Sampler_artefacts/
 │   ├── Standalone/
-│   │   └── Juce_Drum_Sampler              # Executable
+│   │   └── DS-01                          # Executable
 │   ├── VST3/
-│   │   └── Juce_Drum_Sampler.vst3/        # VST3 plugin
+│   │   └── DS-01.vst3/                    # VST3 plugin
 │   └── AU/
-│       └── Juce_Drum_Sampler.component/   # AU plugin
+│       └── DS-01.component/               # AU plugin
 ├── CMakeFiles/
 ├── JuceLibraryCode/                       # Auto-generated
 └── Makefile (Linux/macOS) or .sln (Windows)

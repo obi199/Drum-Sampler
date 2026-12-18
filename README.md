@@ -1,6 +1,6 @@
-# Juce Drum Sampler
+# DS-01
 
-A professional 16-pad drum sampler plugin built with the JUCE framework. Load individual audio samples for each pad with per-sample ADSR envelope, pitch control, 3-band EQ, filtering, and time offset adjustments.
+A professional 16-pad drum sampler plugin (DS-01) built with the JUCE framework. Load individual audio samples for each pad with per-sample ADSR envelope, pitch control, 3-band EQ, filtering, and time offset adjustments.
 
 ## Features
 
@@ -38,8 +38,8 @@ A professional 16-pad drum sampler plugin built with the JUCE framework. Load in
 
 1. **Clone with submodules:**
     ```bash
-    git clone --recursive https://github.com/obi199/Juce-Drum-Sampler.git
-    cd Juce-Drum-Sampler
+    git clone --recursive https://github.com/obi199/Drum-Sampler.git
+    cd Drum-Sampler
     ```
 
 2. **Create build directory:**
@@ -54,14 +54,14 @@ A professional 16-pad drum sampler plugin built with the JUCE framework. Load in
     ```
 
 4. **Output:**
-    - Standalone: `Juce_Drum_Sampler_artefacts/Standalone/Juce_Drum_Sampler`
-    - VST3: `Juce_Drum_Sampler_artefacts/VST3/Juce_Drum_Sampler.vst3`
-    - AU: `Juce_Drum_Sampler_artefacts/AU/Juce_Drum_Sampler.component`
+    - Standalone: `Juce_Drum_Sampler_artefacts/Standalone/DS-01`
+    - VST3: `Juce_Drum_Sampler_artefacts/VST3/DS-01.vst3`
+    - AU: `Juce_Drum_Sampler_artefacts/AU/DS-01.component`
 
 ## Project Structure
 
 ```
-Juce-Drum-Sampler/
+Drum-Sampler/
 ├── CMakeLists.txt                   # CMake build configuration
 ├── README.md                        # This file
 ├── JUCE/                            # JUCE framework (submodule)

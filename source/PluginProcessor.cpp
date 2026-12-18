@@ -489,7 +489,7 @@ void DrumSamplerAudioProcessor::resetPadParametersToDefault(int padIndex)
     setDefault("REVERB",       0.0f);
     setDefault("REVERB_DECAY", 0.5f);
     setDefault("COMPRESSION",  0.0f);
-    setDefault("VOLUME",       -6.0f);
+    setDefault("VOLUME",       -12.0f);
 }
 
 void DrumSamplerAudioProcessor::clearPad(int midiNoteNumber)
@@ -743,7 +743,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout DrumSamplerAudioProcessor::c
             juce::ParameterID("VOLUME" + suffix, 1), 
             "Volume", 
             juce::NormalisableRange<float>(-42.0f, 12.0f, 0.1f, 1.5f),
-            -6.0f,
+            -12.0f,
             "dB"
         ));
     }

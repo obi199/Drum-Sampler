@@ -11,7 +11,7 @@
 ## Directory Structure
 
 ```
-Juce-Drum-Sampler/
+Drum-Sampler/
 ├── README.md                        ← Start here for overview
 ├── CODEBASE_ARCHITECTURE.md         ← For technical deep-dive
 ├── DEVELOPMENT_GUIDELINES.md        ← For code style & best practices

@@ -83,7 +83,7 @@
 ## 📂 File Organization
 
 ```
-Juce-Drum-Sampler/
+Drum-Sampler/
 │
 ├── 📋 README.md
 │   ├─ Feature overview

@@ -42,7 +42,7 @@ Your JUCE Drum Sampler plugin has been **fixed, enhanced, and fully documented**
 ## Project Structure
 
 ```
-Juce-Drum-Sampler/
+Drum-Sampler/
 ├── 📋 Documentation
 │   ├── README.md                      ← Overview & build instructions
 │   ├── QUICK_START.md                 ← Fast onboarding guide
@@ -293,8 +293,8 @@ Typical DAW Usage:
 ### Quick Build (All Platforms)
 ```bash
 # Clone with submodules
-git clone --recursive https://github.com/you/Juce-Drum-Sampler.git
-cd Juce-Drum-Sampler
+git clone --recursive https://github.com/obi199/Drum-Sampler.git
+cd Drum-Sampler
 
 # Build Release version
 mkdir build && cd build
@@ -303,10 +303,10 @@ cmake --build .
 
 # Output locations:
 # Linux/macOS:
-#   build/Juce_Drum_Sampler_artefacts/Standalone/Juce_Drum_Sampler
-#   build/Juce_Drum_Sampler_artefacts/VST3/Juce_Drum_Sampler.vst3
+#   build/Juce_Drum_Sampler_artefacts/Standalone/DS-01
+#   build/Juce_Drum_Sampler_artefacts/VST3/DS-01.vst3
 # Windows:
-#   build\Juce_Drum_Sampler_artefacts\VST3\Juce_Drum_Sampler.vst3
+#   build\Juce_Drum_Sampler_artefacts\VST3\DS-01.vst3
 ```
 
 ### CLion (Recommended for Development)

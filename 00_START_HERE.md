@@ -174,7 +174,7 @@ cmake .. -DCMAKE_BUILD_TYPE=Release
 cmake --build .
 
 # Run standalone
-./Juce_Drum_Sampler_artefacts/Standalone/Juce_Drum_Sampler
+./Juce_Drum_Sampler_artefacts/Standalone/DS-01
 
 # Or use VST3 plugin in your DAW
 ```

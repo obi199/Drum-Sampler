@@ -114,7 +114,7 @@ void DrumSamplerAudioProcessorEditor::paint (juce::Graphics& g)
     g.setColour(juce::Colours::lightgrey);
     g.setFont(trommelFont(24.0f).withHorizontalScale(1.25f));
     const auto logoX = loadKitButton.getRight() + 10;
-    g.drawText("TROMMEL", logoX, loadKitButton.getY(), getWidth() - 10 - logoX, loadKitButton.getHeight(),
+    g.drawText("DS-01", logoX, loadKitButton.getY(), getWidth() - 10 - logoX, loadKitButton.getHeight(),
                juce::Justification::centredRight, false);
 }
 
