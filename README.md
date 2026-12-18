@@ -1,6 +1,6 @@
-# DS-01
+# Drum Sampler DS-01
 
-A professional 16-pad drum sampler plugin (DS-01) built with the JUCE framework. Load individual audio samples for each pad with per-sample ADSR envelope, pitch control, 3-band EQ, filtering, and time offset adjustments.
+A professional 16-pad drum sampler plugin  built with the JUCE framework. Load individual audio samples for each pad with per-sample ADSR envelope, pitch control, 3-band EQ, filtering, and time offset adjustments.
 
 ## Features
 
