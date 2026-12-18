@@ -302,7 +302,7 @@ void mouseUp();                // Right-click menu
 
 ```
 build/
-├── Juce_Drum_Sampler_artefacts/
+├── Drum_Sampler_artefacts/
 │   ├── Standalone/
 │   │   └── DS-01                          # Executable
 │   ├── VST3/

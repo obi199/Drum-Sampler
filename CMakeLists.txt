@@ -14,7 +14,7 @@ cmake_minimum_required(VERSION 3.22)
 # `project()` command. `project()` sets up some helpful variables that describe source/binary
 # directories, and the current project version. This is a standard CMake command.
 
-project(Juce_Drum_Sampler VERSION 0.0.1)
+project(Drum_Sampler VERSION 0.1.0)
 
 # If you've installed JUCE somehow (via a package manager, or directly using the CMake install
 # target), you'll need to tell this project that it depends on the installed copy of JUCE. If you've
@@ -40,7 +40,7 @@ add_subdirectory(
 # the formats specified by the FORMATS arguments. This function accepts many optional arguments.
 # Check the readme at `docs/CMake API.md` in the JUCE repo for the full list.
 
-juce_add_plugin(Juce_Drum_Sampler
+juce_add_plugin(Drum_Sampler
     # VERSION ...                               # Set this if the plugin version is different to the project version
     # ICON_BIG ...                              # ICON_* arguments specify a path to an image file to use as an icon for the Standalone
     # ICON_SMALL ...
@@ -63,14 +63,14 @@ juce_add_plugin(Juce_Drum_Sampler
 # include all your JUCE module headers; if you're happy to include module headers directly, you
 # probably don't need to call this.
 
-juce_generate_juce_header(Juce_Drum_Sampler)
+juce_generate_juce_header(Drum_Sampler)
 
 # `target_sources` adds source files to a target. We pass the target that needs the sources as the
 # first argument, then a visibility parameter for the sources which should normally be PRIVATE.
 # Finally, we supply a list of source files that will be built into the target. This is a standard
 # CMake command.
 
-target_sources(Juce_Drum_Sampler
+target_sources(Drum_Sampler
     PRIVATE
         source/PluginEditor.cpp
         source/PluginProcessor.cpp
@@ -86,7 +86,7 @@ target_sources(Juce_Drum_Sampler
 # definitions will be visible both to your code, and also the JUCE module code, so for new
 # definitions, pick unique names that are unlikely to collide! This is a standard CMake command.
 
-target_compile_definitions(Juce_Drum_Sampler
+target_compile_definitions(Drum_Sampler
     PUBLIC
         # JUCE_WEB_BROWSER and JUCE_USE_CURL would be on by default, but you might not need them.
         JUCE_WEB_BROWSER=0  # If you remove this, add `NEEDS_WEB_BROWSER TRUE` to the `juce_add_plugin` call
@@ -108,7 +108,7 @@ juce_add_binary_data(TrommelFontData SOURCES assets/fonts/FreedomStreet.otf)
 # linked automatically. If we'd generated a binary data target above, we would need to link to it
 # here too. This is a standard CMake command.
 
-target_link_libraries(Juce_Drum_Sampler
+target_link_libraries(Drum_Sampler
     PRIVATE
         TrommelFontData
         # AudioPluginData           # If we'd created a binary data target, we'd link to it here

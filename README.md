@@ -54,9 +54,9 @@ A professional 16-pad drum sampler plugin  built with the JUCE framework. Load i
     ```
 
 4. **Output:**
-    - Standalone: `Juce_Drum_Sampler_artefacts/Standalone/DS-01`
-    - VST3: `Juce_Drum_Sampler_artefacts/VST3/DS-01.vst3`
-    - AU: `Juce_Drum_Sampler_artefacts/AU/DS-01.component`
+    - Standalone: `Drum_Sampler_artefacts/Standalone/DS-01`
+    - VST3: `Drum_Sampler_artefacts/VST3/DS-01.vst3`
+    - AU: `Drum_Sampler_artefacts/AU/DS-01.component`
 
 ## Project Structure
 

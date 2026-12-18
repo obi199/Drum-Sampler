@@ -67,7 +67,7 @@ Drum-Sampler/
 ├── 🏗️ Build Output
 │   ├── build/                          ← CMake build (Linux/macOS)
 │   ├── cmake-build-debug/              ← CLion build
-│   └── Juce_Drum_Sampler_artefacts/    ← Compiled plugins
+│   └── Drum_Sampler_artefacts/         ← Compiled plugins
 │       ├── Standalone/                 ← Executable app
 │       ├── VST3/                       ← VST3 plugin
 │       └── AU/                         ← AU plugin (macOS)
@@ -303,10 +303,10 @@ cmake --build .
 
 # Output locations:
 # Linux/macOS:
-#   build/Juce_Drum_Sampler_artefacts/Standalone/DS-01
-#   build/Juce_Drum_Sampler_artefacts/VST3/DS-01.vst3
+#   build/Drum_Sampler_artefacts/Standalone/DS-01
+#   build/Drum_Sampler_artefacts/VST3/DS-01.vst3
 # Windows:
-#   build\Juce_Drum_Sampler_artefacts\VST3\DS-01.vst3
+#   build\Drum_Sampler_artefacts\VST3\DS-01.vst3
 ```
 
 ### CLion (Recommended for Development)
